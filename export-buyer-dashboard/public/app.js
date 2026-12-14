@@ -129,12 +129,12 @@ leadTable.addEventListener("click", async event => {
     const body = encodeURIComponent(
       `Hello ${lead.contactName || "there"},\n\nI am reaching out to introduce our singing bowl collection. I noticed your business works in the wellness / home decor space and thought this may be relevant to your product range.\n\nWould you be open to reviewing our product catalogue and discussing whether there may be a fit?\n\nBest regards,\n[Your name]\n[Your company]`
     );
-    window.location.href = `mailto:${encodeURIComponent(lead.email)}?subject=${subject}&body=${body}`;
     try {
       await api(`/api/leads/${encodeURIComponent(lead.id)}/outreach`, {
         method: "PATCH", body: JSON.stringify({ status: "Email drafted" })
       });
       await refresh();
+      window.location.href = `mailto:${encodeURIComponent(lead.email)}?subject=${subject}&body=${body}`;
     } catch (error) {
       alert(error.message);
     }
